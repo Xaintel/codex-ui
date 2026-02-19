@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codex Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">C</div>
+          <div>
+            <div class="brand-title">Codex Desk</div>
+            <div class="brand-sub">Interfaz segura</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <span>Historial</span>
+            <button id="newThreadBtn" class="ghost">Nuevo</button>
+          </div>
+          <div id="threadList" class="thread-list"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <span>Atajos</span>
+            <button id="addShortcutBtn" class="ghost">Agregar</button>
+          </div>
+          <div id="shortcutList" class="shortcut-list"></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button id="mobileNavBtn" class="icon-btn mobile-nav-btn" type="button" aria-label="Abrir historial y atajos">☰</button>
+          <div class="status">
+            <span class="dot" id="statusDot"></span>
+            <span id="statusText">Conectando…</span>
+          </div>
+          <button id="mobilePanelsBtn" class="icon-btn mobile-nav-btn" type="button" aria-label="Abrir panel de agentes y tareas">▤</button>
+          <div class="actions">
+            <button id="themeBtn" class="pill ghost">Modo claro</button>
+            <button id="boardBtn" class="pill ghost">Pizarra</button>
+            <button id="flowBtn" class="pill ghost">Flujos</button>
+            <button id="backendBtn" class="pill ghost">Backend</button>
+            <button id="gitConnectBtn" class="pill ghost">Git</button>
+            <button id="gitPushBtn" class="pill">Subir avance</button>
+            <button id="uploadBtn" class="pill">Adjuntar archivo</button>
+            <button id="clearBtn" class="pill ghost">Limpiar chat</button>
+          </div>
+        </header>
+        <div class="kpi-card mobile-rate-card" id="tksIndicatorMobile">
+          <div class="kpi-head">
+            <span>Rate limits remaining</span>
+            <span id="tksAlertMobile" class="kpi-pill kpi-ok">ESTABLE</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="tksPercentMobile" class="kpi-value">--</span>
+            <span id="tksSummaryMobile" class="kpi-summary">Sin datos</span>
+          </div>
+          <div class="limit-rows">
+            <div class="limit-row">
+              <span id="tksPrimaryLabelMobile" class="limit-label">Primary</span>
+              <span id="tksPrimaryValueMobile" class="limit-value">--</span>
+            </div>
+            <div class="limit-row">
+              <span id="tksSecondaryLabelMobile" class="limit-label">Secondary</span>
+              <span id="tksSecondaryValueMobile" class="limit-value">--</span>
+            </div>
+          </div>
+          <div class="kpi-bar-track">
+            <div id="tksBarMobile" class="kpi-bar-fill"></div>
+          </div>
+          <div id="tksNoteMobile" class="kpi-note">Esperando datos de cuenta…</div>
+          <button id="mobileRateToggle" class="ghost rate-toggle" type="button">Detalles</button>
+        </div>
+
+        <section id="chatPanel" class="chat-panel">
+          <div class="empty-state" id="emptyState">
+            <h2>Listo para conversar</h2>
+            <p>Arrastra un archivo o usa un atajo para iniciar un flujo rápido.</p>
+            <div class="chips">
+              <button class="chip" data-prompt="Resume este documento.">Resumen rápido</button>
+              <button class="chip" data-prompt="Genera una lista de tareas.">Lista de tareas</button>
+              <button class="chip" data-prompt="Proponme 3 ideas creativas.">Ideas creativas</button>
+            </div>
+          </div>
+          <div id="chatMessages" class="chat-messages"></div>
+        </section>
+
+        <footer class="composer">
+          <div id="attachmentTray" class="attachment-tray"></div>
+          <textarea id="promptInput" placeholder="Escribe tu mensaje…" rows="2"></textarea>
+          <div id="screenSharePanel" class="screen-share-panel hidden" aria-live="polite">
+            <div class="screen-share-head">
+              <span id="screenShareStatus" class="screen-share-status">Pantalla: inactiva</span>
+              <button id="screenCaptureBtn" class="ghost" type="button">Capturar y adjuntar</button>
+            </div>
+            <video id="screenSharePreview" autoplay muted playsinline></video>
+          </div>
+          <div class="composer-actions">
+            <div class="composer-toolbar">
+              <button id="mobileImageBtn" class="pill mobile-only" type="button">Imagen</button>
+              <button id="mobileCameraBtn" class="pill mobile-only" type="button">Camara</button>
+              <button id="screenShareBtn" class="pill" type="button">🖥 Compartir pantalla</button>
+              <button id="voiceBtn" class="pill" type="button">🎤 Hablar</button>
+              <label class="voice-toggle">
+                <input id="voiceAutoSend" type="checkbox" />
+                <span>Auto enviar</span>
+              </label>
+              <label class="voice-toggle">
+                <input id="voiceAutoSpeak" type="checkbox" checked />
+                <span>Leer respuesta</span>
+              </label>
+              <span class="hint">Ctrl+Enter para enviar · Enter en celu · Ctrl+V para pegar imagen</span>
+            </div>
+            <button id="sendBtn" class="primary">Enviar</button>
+          </div>
+          <div id="voiceStatus" class="voice-status">Voz: lista</div>
+          <div id="realtimePanel" class="realtime-panel" aria-live="polite">
+            <div class="realtime-row">
+              <button id="voiceRealtimeBtn" class="pill" type="button">⚡ Realtime</button>
+              <label class="voice-toggle">
+                <input id="voiceLocalMode" type="checkbox" />
+                <span>Modo local (sin API)</span>
+              </label>
+              <select id="voiceProfileSelect" class="pill ghost" aria-label="Perfil de voz">
+                <option value="neutral">Voz neutra</option>
+                <option value="empatica">Voz empática</option>
+                <option value="profesional" selected>Voz profesional</option>
+              </select>
+              <span id="voiceStateLabel" class="realtime-state">Estado: IDLE</span>
+              <span id="networkBadge" class="realtime-badge">Red: ok</span>
+              <span id="reconnectBadge" class="realtime-badge hidden">Reconectando…</span>
+            </div>
+            <div class="meter-row">
+              <div class="meter">
+                <div class="meter-fill" id="inputMeter"></div>
+                <span>Entrada</span>
+              </div>
+              <div class="meter">
+                <div class="meter-fill" id="outputMeter"></div>
+                <span>Salida</span>
+              </div>
+            </div>
+            <div class="subtitle-row">
+              <div><span class="caption-label">Tú:</span> <span id="subtitleUser"></span></div>
+              <div><span class="caption-label">IA:</span> <span id="subtitleAssistant"></span></div>
+            </div>
+          </div>
+        </footer>
+
+        <section id="boardPanel" class="board-panel hidden">
+          <div class="board-header">
+            <div>
+              <div class="board-title">Gestor visual de agentes</div>
+              <div class="board-sub">Asigna tareas y monitorea ejecucion en un flujo visual.</div>
+            </div>
+            <div class="board-actions">
+              <button id="boardAddTaskBtn" class="pill ghost">Nueva tarea</button>
+              <button id="boardRefreshBtn" class="pill ghost">Actualizar</button>
+            </div>
+          </div>
+          <div class="agent-builder">
+            <div class="agent-canvas-wrap">
+              <form id="agentTaskForm" class="task-assign-form">
+                <label class="task-form-field">
+                  <span>Tarea</span>
+                  <input id="boardTaskTitleInput" type="text" placeholder="Ej: Implementar login social" />
+                </label>
+                <label class="task-form-field">
+                  <span>Asignar a</span>
+                  <select id="boardTaskOwnerSelect"></select>
+                </label>
+                <label class="task-form-field grow">
+                  <span>Instruccion para el agente</span>
+                  <input id="boardTaskNoteInput" type="text" placeholder="Contexto, prioridad, criterios de aceptacion..." />
+                </label>
+                <button type="submit" class="primary">Asignar tarea</button>
+              </form>
+              <div id="agentBoard" class="agent-board"></div>
+            </div>
+            <aside class="agent-toolbox">
+              <div class="toolbox-title">Bloques</div>
+              <div class="toolbox-list">
+                <button class="toolbox-item" type="button">@ Input</button>
+                <button class="toolbox-item" type="button">Airtable</button>
+                <button class="toolbox-item" type="button">Merge</button>
+                <button class="toolbox-item" type="button">Set</button>
+                <button class="toolbox-item" type="button">Code</button>
+                <button class="toolbox-item" type="button">Output</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="flowPanel" class="flow-panel hidden">
+          <div class="workflow-topbar">
+            <div class="workflow-title">New workflow</div>
+            <div class="workflow-actions">
+              <button id="flowFocusBtn" class="pill ghost">Vista amplia</button>
+              <button id="flowRouteBtn" class="pill ghost">Ruta studio</button>
+              <button id="flowRefreshBtn" class="pill ghost">Recargar</button>
+              <button id="addMultiAgentTestFlowBtn" class="pill ghost">Nuevo prueba multiagente</button>
+              <button id="addVoiceFixFlowBtn" class="pill ghost">Nuevo flujo voz</button>
+              <button id="flowPromptToBoardBtn" class="pill ghost">Prompt -> pizarra</button>
+              <button id="flowLoadBoardBtn" class="pill ghost">Cargar -> pizarra</button>
+              <button id="applyFlowModelBtn" class="pill ghost">Modelo lote</button>
+              <button id="addPlannerFlowBtn" class="pill ghost">Nuevo estandar</button>
+              <button id="addFlowBtn" class="pill ghost">Nuevo</button>
+              <button id="runFlowBtn" class="pill">▶ Ejecutar</button>
+            </div>
+          </div>
+          <div class="workflow-studio">
+            <aside class="workflow-library">
+              <div class="workflow-lib-group">
+                <div class="workflow-lib-title">Core</div>
+                <button class="workflow-lib-item" data-flow-node-type="trigger" type="button">Start</button>
+                <button class="workflow-lib-item" data-flow-node-type="agent" type="button">Agent</button>
+                <button class="workflow-lib-item" data-flow-node-type="output" type="button">End</button>
+              </div>
+              <div class="workflow-lib-group">
+                <div class="workflow-lib-title">Logic</div>
+                <button class="workflow-lib-item" data-flow-node-type="condition" type="button">If / Else</button>
+                <button class="workflow-lib-item" data-flow-node-type="condition" type="button">While</button>
+                <button class="workflow-lib-item" data-flow-node-type="condition" type="button">User approval</button>
+              </div>
+              <div class="workflow-lib-group">
+                <div class="workflow-lib-title">Data</div>
+                <button class="workflow-lib-item" data-flow-node-type="agent" type="button">Transform</button>
+                <button class="workflow-lib-item" data-flow-node-type="agent" type="button">Set state</button>
+              </div>
+              <div class="workflow-lib-group">
+                <div class="workflow-lib-title">Workflows</div>
+                <div id="flowList" class="flow-list"></div>
+              </div>
+            </aside>
+            <section id="flowEditor" class="workflow-canvas"></section>
+            <aside class="workflow-inspector">
+              <div id="flowInspector" class="flow-inspector"></div>
+              <div class="flow-run-wrap">
+                <div class="workflow-lib-title">Recent runs</div>
+                <div id="flowRunList" class="flow-run-list"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <aside class="agents">
+        <div class="section-header">
+          <span>Gestor de agentes</span>
+          <div class="inline-actions">
+            <button id="seedAgentsBtn" class="ghost">Sembrar</button>
+            <button id="addAgentBtn" class="ghost">Crear</button>
+          </div>
+        </div>
+        <div class="kpi-card" id="tksIndicator">
+          <div class="kpi-head">
+            <span>Rate limits remaining</span>
+            <span id="tksAlert" class="kpi-pill kpi-ok">ESTABLE</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="tksPercent" class="kpi-value">--</span>
+            <span id="tksSummary" class="kpi-summary">Sin datos</span>
+          </div>
+          <div class="limit-rows">
+            <div class="limit-row">
+              <span id="tksPrimaryLabel" class="limit-label">Primary</span>
+              <span id="tksPrimaryValue" class="limit-value">--</span>
+            </div>
+            <div class="limit-row">
+              <span id="tksSecondaryLabel" class="limit-label">Secondary</span>
+              <span id="tksSecondaryValue" class="limit-value">--</span>
+            </div>
+          </div>
+          <div class="kpi-bar-track">
+            <div id="tksBar" class="kpi-bar-fill"></div>
+          </div>
+          <div id="tksNote" class="kpi-note">Esperando datos de cuenta…</div>
+        </div>
+        <div id="agentList" class="agent-list"></div>
+
+        <div class="section">
+          <div class="section-header">
+            <span>Cola de tareas</span>
+            <div class="inline-actions">
+              <button id="addTaskBtn" class="ghost">Nueva</button>
+              <button id="refreshTasksBtn" class="ghost">Actualizar</button>
+            </div>
+          </div>
+          <div id="taskQueue" class="task-queue"></div>
+        </div>
+
+        <div class="section flow-section hidden" aria-hidden="true"></div>
+      </aside>
+    </div>
+
+    <input id="fileInput" type="file" multiple hidden />
+    <input id="imageInput" type="file" accept="image/*" multiple hidden />
+    <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+    <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop" hidden></div>
+
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>
