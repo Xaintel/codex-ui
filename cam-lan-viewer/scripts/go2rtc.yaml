@@ -1,0 +1,11 @@
+api:
+  listen: ":1984"
+
+rtsp:
+  listen: ":8554"
+
+streams:
+  # Pre-created target stream name for micam forward.
+  # micam pushes into this RTSP endpoint:
+  # rtsp://127.0.0.1:8554/aw300
+  aw300:

@@ -1,0 +1,159 @@
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --ink: #10213b;
+  --accent: #0a6d77;
+  --border: #d4deed;
+  --danger: #b93636;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 10% 0%, #d8f5ef 0%, #f3f6fb 50%);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(120deg, #09326d, #0a6d77);
+  color: #fff;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  background: #fff;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem;
+}
+
+.camera-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.camera-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem;
+}
+
+.camera-card h3 {
+  margin: 0 0 0.35rem 0;
+  font-size: 1rem;
+}
+
+.camera-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #2b466f;
+}
+
+.camera-actions {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.status {
+  border-radius: 8px;
+  padding: 0.55rem;
+  margin-bottom: 0.8rem;
+  background: #edf6fd;
+  border: 1px solid #c6def2;
+}
+
+.viewer {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.viewer.single {
+  grid-template-columns: 1fr;
+}
+
+.viewer.multi {
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+}
+
+.tile {
+  background: #0b111a;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #2e3c52;
+}
+
+.tile h4 {
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  color: #dbe8ff;
+  background: #1f2b3f;
+  font-size: 0.85rem;
+}
+
+.tile video {
+  width: 100%;
+  min-height: 220px;
+  background: #000;
+}
+
+.error {
+  color: var(--danger);
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .viewer.multi {
+    grid-template-columns: 1fr;
+  }
+}

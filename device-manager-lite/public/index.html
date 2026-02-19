@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Device Manager Lite</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Dispositivos en el Router</h1>
+      <p class="muted">MVP mínimo para ver IP/MAC/estado desde la tabla ARP.</p>
+
+      <div class="actions">
+        <button id="refreshBtn">Refrescar</button>
+        <span id="status">Cargando...</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>IP</th>
+            <th>MAC</th>
+            <th>Desc</th>
+            <th>Tiempo conexión</th>
+            <th>Interfaz</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

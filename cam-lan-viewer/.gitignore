@@ -1,0 +1,7 @@
+node_modules
+npm-debug.log*
+dist
+release
+backend/runtime/hls
+backend/data/*.json
+backend/data/secret.key

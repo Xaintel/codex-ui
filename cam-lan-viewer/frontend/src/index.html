@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cam LAN Viewer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+        <h1>Cam LAN Viewer</h1>
+        <div class="actions">
+          <button id="scanBtn">Discovery ONVIF/SSDP</button>
+          <button id="xiaomiBridgeBtn">Config Xiaomi AW300</button>
+          <button id="anranPresetBtn">Agregar ANRAN 2.4G</button>
+          <button id="bridgeHealthBtn">Estado Bridge Xiaomi</button>
+          <button id="refreshBtn">Actualizar</button>
+        </div>
+      </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Agregar Cámara Manual</h2>
+        <form id="cameraForm" class="form-grid">
+          <input name="name" placeholder="Nombre" required />
+          <select name="protocol" required>
+            <option value="rtsp">RTSP</option>
+            <option value="onvif">ONVIF</option>
+            <option value="xiaomi_bridge">Xiaomi Bridge</option>
+          </select>
+          <input name="ip" placeholder="IP (opcional)" />
+          <input name="manufacturer" placeholder="Fabricante (opcional)" />
+          <input name="model" placeholder="Modelo (opcional)" />
+          <input name="rtspUrl" placeholder="RTSP URL (ej: rtsp://192.168.1.50:554/stream1)" />
+          <input name="onvifEndpoint" placeholder="ONVIF endpoint (ej: http://IP/onvif/device_service)" />
+          <button type="submit">Guardar Cámara</button>
+        </form>
+
+        <h2>Cámaras</h2>
+        <div id="cameraList" class="camera-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="viewer-header">
+          <h2>Visualización</h2>
+          <label>
+            <input type="checkbox" id="multiViewToggle" />
+            Multi-view 2x2
+          </label>
+        </div>
+        <div id="statusBox" class="status">Sin cámara conectada.</div>
+        <div id="viewer" class="viewer single"></div>
+      </section>
+    </main>
+
+    <script src="/vendor/hls.min.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

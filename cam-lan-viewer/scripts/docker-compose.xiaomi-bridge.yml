@@ -1,0 +1,58 @@
+services:
+  miloco:
+    image: ghcr.nju.edu.cn/miiot/miloco:main
+    container_name: miloco
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      BACKEND_PORT: ${MILOCO_PORT:-8000}
+      BACKEND_LOG_LEVEL: ${MILOCO_LOG_LEVEL:-warning}
+      TZ: ${TZ:-America/Santiago}
+    volumes:
+      - ./miloco:/app/miloco_server/.temp
+      - ./server_config.miloco.yaml:/app/config/server_config.yaml:ro
+
+  go2rtc:
+    image: ghcr.nju.edu.cn/alexxit/go2rtc:latest
+    container_name: go2rtc
+    restart: unless-stopped
+    ports:
+      - "1984:1984"
+      - "8554:8554"
+    environment:
+      TZ: ${TZ:-America/Santiago}
+    volumes:
+      - ./go2rtc.yaml:/config/go2rtc.yaml
+
+  micam1:
+    image: ghcr.nju.edu.cn/miiot/micam:main
+    container_name: micam1
+    restart: unless-stopped
+    depends_on:
+      - miloco
+      - go2rtc
+    command:
+      - /bin/sh
+      - -lc
+      - >
+        /app/.venv/bin/micam --video-codec "${VIDEO_CODEC:-hevc}" --channel "${STREAM_CHANNEL:-0}"
+    environment:
+      MILOCO_BASE_URL: ${MILOCO_BASE_URL:-https://miloco:8000}
+      MILOCO_PASSWORD: ${MILOCO_PASSWORD}
+      CAMERA_ID: ${CAMERA_ID}
+      RTSP_URL: ${RTSP_URL}
+      VIDEO_CODEC: ${VIDEO_CODEC:-hevc}
+      STREAM_CHANNEL: ${STREAM_CHANNEL:-0}
+      TZ: ${TZ:-America/Santiago}
+
+  miloco_proxy:
+    image: nginx:alpine
+    container_name: miloco_proxy
+    restart: unless-stopped
+    depends_on:
+      - miloco
+    ports:
+      - "8001:80"
+    volumes:
+      - ./miloco-proxy.conf:/etc/nginx/conf.d/default.conf:ro
